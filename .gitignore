@@ -1,3 +1,9 @@
+# Cache npm local (npm ci --cache .npm)
+.npm/
+
+# Rapports de tests (karma junitReporter)
+reports/
+
 # IDE
 .idea/
 *.iml

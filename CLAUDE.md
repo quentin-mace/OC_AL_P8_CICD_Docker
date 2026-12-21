@@ -73,6 +73,7 @@ Note that the k8s manifests and `docker-compose.yml` disagree on database names 
 
 ## Gotchas
 
-- `karma.conf.js` declares `frameworks: ['jasmine', '@angular-devkit/build-angular']`, but `angular.json` uses the newer `@angular/build:karma` builder and `@angular-devkit/build-angular` is not a declared dependency. Expect to fix this when first running `npm test`.
-- `test` in `angular.json` still uses the legacy `main: src/test.ts` option; `src/test.ts` exists and initialises the TestBed.
+- `npm test` needs a Chrome binary and fails with `No binary for Chrome browser on your platform` if `CHROME_BIN` is unset. The snap chromium on this machine is unreliable under karma; the puppeteer cache works:
+  `CHROME_BIN=~/.cache/puppeteer/chrome/linux-157.0.8103.50/chrome-linux64/chrome npm test` (5 specs, all passing). In a container, install Chrome and export `CHROME_BIN` in the image.
+- `karma.conf.js` still declares `frameworks: ['jasmine', '@angular-devkit/build-angular']` and `angular.json` still uses the legacy `main: src/test.ts` option, even though the builder is now `@angular/build:karma`. Both are tolerated by that builder, tests run fine, leave them alone.
 - Credentials are hardcoded in `application.properties`, `docker-compose.yml` and the k8s Secret. They are the training defaults, but do not copy them into anything that leaves this workspace.
